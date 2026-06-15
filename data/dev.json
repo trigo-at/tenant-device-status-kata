@@ -1,0 +1,169 @@
+{
+  "tenants": [
+    {
+      "id": "t-acme",
+      "name": "Acme Property Management"
+    },
+    {
+      "id": "t-beta",
+      "name": "Beta Facilities"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-admin-alex",
+      "name": "Alex Admin",
+      "memberships": [
+        {
+          "tenantId": "t-acme",
+          "role": "admin"
+        }
+      ]
+    },
+    {
+      "id": "u-viewer-nina",
+      "name": "Nina Viewer",
+      "memberships": [
+        {
+          "tenantId": "t-acme",
+          "role": "viewer",
+          "buildingIds": [
+            "b-acme-north"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u-viewer-empty",
+      "name": "Eli EmptyViewer",
+      "memberships": [
+        {
+          "tenantId": "t-acme",
+          "role": "viewer",
+          "buildingIds": []
+        }
+      ]
+    },
+    {
+      "id": "u-outsider-zoe",
+      "name": "Zoe Outsider",
+      "memberships": [
+        {
+          "tenantId": "t-beta",
+          "role": "admin"
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "b-acme-north",
+      "tenantId": "t-acme",
+      "name": "North Tower"
+    },
+    {
+      "id": "b-acme-south",
+      "tenantId": "t-acme",
+      "name": "South Tower"
+    },
+    {
+      "id": "b-beta-main",
+      "tenantId": "t-beta",
+      "name": "Beta Main"
+    }
+  ],
+  "devices": [
+    {
+      "id": "d-temp-north",
+      "tenantId": "t-acme",
+      "buildingId": "b-acme-north",
+      "name": "Basement Temperature",
+      "type": "temperature",
+      "active": true
+    },
+    {
+      "id": "d-water-north",
+      "tenantId": "t-acme",
+      "buildingId": "b-acme-north",
+      "name": "Main Water Meter",
+      "type": "water",
+      "active": true
+    },
+    {
+      "id": "d-door-south",
+      "tenantId": "t-acme",
+      "buildingId": "b-acme-south",
+      "name": "Garage Door",
+      "type": "door",
+      "active": true
+    },
+    {
+      "id": "d-temp-south",
+      "tenantId": "t-acme",
+      "buildingId": "b-acme-south",
+      "name": "Lobby Temperature",
+      "type": "temperature",
+      "active": true
+    },
+    {
+      "id": "d-retired-north",
+      "tenantId": "t-acme",
+      "buildingId": "b-acme-north",
+      "name": "Retired Boiler Sensor",
+      "type": "temperature",
+      "active": false
+    },
+    {
+      "id": "d-beta-temp",
+      "tenantId": "t-beta",
+      "buildingId": "b-beta-main",
+      "name": "Beta Temperature",
+      "type": "temperature",
+      "active": true
+    }
+  ],
+  "readings": [
+    {
+      "tenantId": "t-acme",
+      "deviceId": "d-temp-north",
+      "value": 20.2,
+      "unit": "°C",
+      "timestamp": "2026-02-01T09:30:00.000Z"
+    },
+    {
+      "tenantId": "t-acme",
+      "deviceId": "d-temp-north",
+      "value": 21.8,
+      "unit": "°C",
+      "timestamp": "2026-02-01T09:55:00.000Z"
+    },
+    {
+      "tenantId": "t-beta",
+      "deviceId": "d-temp-north",
+      "value": 999,
+      "unit": "°C",
+      "timestamp": "2026-02-01T09:59:00.000Z"
+    },
+    {
+      "tenantId": "t-acme",
+      "deviceId": "d-water-north",
+      "value": 142.4,
+      "unit": "m³",
+      "timestamp": "2026-02-01T09:35:00.000Z"
+    },
+    {
+      "tenantId": "t-acme",
+      "deviceId": "d-temp-south",
+      "value": 19.1,
+      "unit": "°C",
+      "timestamp": "2026-02-01T09:58:00.000Z"
+    },
+    {
+      "tenantId": "t-beta",
+      "deviceId": "d-beta-temp",
+      "value": 18.7,
+      "unit": "°C",
+      "timestamp": "2026-02-01T09:57:00.000Z"
+    }
+  ]
+}

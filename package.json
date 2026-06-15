@@ -1,0 +1,33 @@
+{
+  "name": "tenant-device-status-interview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript interview exercise: tenant-aware device status service with file persistence and Zod validation.",
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": ">=26.3.0 <27",
+    "pnpm": ">=11.6.0"
+  },
+  "scripts": {
+    "setup": "pnpm install",
+    "test": "vitest run tests/setup.test.ts",
+    "test:watch": "vitest --watch",
+    "test:req1": "vitest run tests/requirement-1.test.ts",
+    "test:req2": "vitest run tests/requirement-1.test.ts tests/requirement-2.test.ts",
+    "test:req3": "vitest run tests/requirement-1.test.ts tests/requirement-2.test.ts tests/requirement-3.test.ts",
+    "test:all": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:reset": "tsx src/cli/reset-data.ts",
+    "data:show": "tsx src/cli/show-data.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
